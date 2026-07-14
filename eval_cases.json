@@ -1,0 +1,173 @@
+[
+  {
+    "id": "boss_genichiro",
+    "category": "BOSS打法",
+    "question": "苇名弦一郎怎么打？第三阶段应该注意什么？",
+    "expected_documents": ["01_BOSS.md"],
+    "expected_terms": ["弹反", "雷反", "第三阶段"]
+  },
+  {
+    "id": "boss_ogre",
+    "category": "精英敌人",
+    "question": "赤鬼总是把我抓死，前期怎么打比较稳？",
+    "expected_documents": ["24_精英敌人.md", "29_玩法问答路由与综合攻略.md"],
+    "expected_terms": ["火", "闪避", "抓"]
+  },
+  {
+    "id": "boss_butterfly",
+    "category": "BOSS打法",
+    "question": "幻影之蝶二阶段的幻术怎么处理？",
+    "expected_documents": ["01_BOSS.md"],
+    "expected_terms": ["鸣种", "幻术", "柱"]
+  },
+  {
+    "id": "boss_ape",
+    "category": "BOSS打法",
+    "question": "狮子猿断头之后为什么还会动，第二阶段怎么打？",
+    "expected_documents": ["01_BOSS.md"],
+    "expected_terms": ["不死斩", "长枪", "弹反"]
+  },
+  {
+    "id": "boss_demon",
+    "category": "BOSS打法",
+    "question": "怨恨之鬼有什么推荐义手和打法？",
+    "expected_documents": ["01_BOSS.md", "11_忍义手.md"],
+    "expected_terms": ["爱哭鬼", "朱雀", "火"]
+  },
+  {
+    "id": "skill_mikiri",
+    "category": "技能",
+    "question": "识破技能有什么用，应该什么时候按？",
+    "expected_documents": ["12_忍技.md"],
+    "expected_terms": ["突刺", "架势", "垫步"]
+  },
+  {
+    "id": "skill_priority",
+    "category": "技能",
+    "question": "刚到苇名城，前期技能点优先学什么？",
+    "expected_documents": ["12_忍技.md", "29_玩法问答路由与综合攻略.md"],
+    "expected_terms": ["识破", "护命呼吸", "技能点"]
+  },
+  {
+    "id": "skill_living_force",
+    "category": "技能",
+    "question": "附牙斩怎么解锁，适合搭配什么忍具？",
+    "expected_documents": ["12_忍技.md", "11_忍义手.md"],
+    "expected_terms": ["吹火筒", "附魔", "奥义"]
+  },
+  {
+    "id": "prosthetic_firecracker",
+    "category": "忍义手",
+    "question": "爆竹适合对付哪些敌人，在哪里获得？",
+    "expected_documents": ["11_忍义手.md"],
+    "expected_terms": ["野兽", "祭奠帮", "鞭炮"]
+  },
+  {
+    "id": "prosthetic_umbrella",
+    "category": "忍义手",
+    "question": "机关伞有哪些升级路线，各自适合什么场景？",
+    "expected_documents": ["11_忍义手.md"],
+    "expected_terms": ["紫青伞", "朱雀", "怨灵"]
+  },
+  {
+    "id": "prosthetic_flame",
+    "category": "忍义手",
+    "question": "吹火筒在哪里拿，为什么适合打赤鬼？",
+    "expected_documents": ["11_忍义手.md", "24_精英敌人.md"],
+    "expected_terms": ["平田宅邸", "火", "赤鬼"]
+  },
+  {
+    "id": "collect_gourd",
+    "category": "收集",
+    "question": "葫芦种子有什么作用，交给谁升级？",
+    "expected_documents": ["09_常用概念.md", "15_收集.md"],
+    "expected_terms": ["永真", "伤药葫芦", "回复"]
+  },
+  {
+    "id": "collect_lapis",
+    "category": "材料",
+    "question": "源之琉璃一周目最多能拿多少，主要来源有哪些？",
+    "expected_documents": ["17_材料.md", "21_特殊物品.md"],
+    "expected_terms": ["源之宫", "七面武士", "怨恨之鬼"]
+  },
+  {
+    "id": "collect_bead",
+    "category": "收集",
+    "question": "佛珠有什么用，漏掉精英敌人后还能补吗？",
+    "expected_documents": ["15_收集.md", "21_特殊物品.md", "24_精英敌人.md"],
+    "expected_terms": ["佛珠", "体力", "鬼佛"]
+  },
+  {
+    "id": "ending_return",
+    "category": "结局",
+    "question": "龙之还乡结局完整步骤是什么？",
+    "expected_documents": ["03_全成就.md", "14_支线剧情.md"],
+    "expected_terms": ["变若卿子", "冰泪", "柿子"]
+  },
+  {
+    "id": "ending_purification",
+    "category": "结局",
+    "question": "复归常人结局怎么进入第二次平田宅邸？",
+    "expected_documents": ["03_全成就.md", "14_支线剧情.md"],
+    "expected_terms": ["偷听", "义父", "常樱之花"]
+  },
+  {
+    "id": "ending_shura",
+    "category": "结局",
+    "question": "修罗结局的选择条件和最终BOSS是谁？",
+    "expected_documents": ["03_全成就.md", "01_BOSS.md"],
+    "expected_terms": ["遵从戒律", "永真", "苇名一心"]
+  },
+  {
+    "id": "route_fountainhead",
+    "category": "地图路线",
+    "question": "怎么前往源之宫，需要先准备哪些关键道具？",
+    "expected_documents": ["20_特殊地点.md", "21_特殊物品.md"],
+    "expected_terms": ["源之香", "乘轿", "水生村"]
+  },
+  {
+    "id": "lore_kuro",
+    "category": "剧情人物",
+    "question": "九郎为什么想要断绝不死？",
+    "expected_documents": ["26_角色背景.md", "25_背景故事.md"],
+    "expected_terms": ["龙胤", "不死", "九郎"]
+  },
+  {
+    "id": "lore_isshin",
+    "category": "剧情人物",
+    "question": "苇名一心和剑圣苇名一心是什么关系？",
+    "expected_documents": ["01_BOSS.md", "26_角色背景.md"],
+    "expected_terms": ["全盛", "不死斩", "弦一郎"]
+  },
+  {
+    "id": "mod_boundary",
+    "category": "MOD",
+    "question": "LMTSR里的弦一郎和原版有什么区别？",
+    "expected_documents": ["07_孑影长荫（LMTSR）.md", "01_BOSS.md"],
+    "expected_terms": ["MOD", "原版", "弦一郎"]
+  },
+  {
+    "id": "mod_install",
+    "category": "MOD",
+    "question": "只狼MOD通常怎么安装，使用前应该注意什么？",
+    "expected_documents": ["04_只狼MOD.md", "08_存档相关.md"],
+    "expected_terms": ["备份", "存档", "版本"]
+  },
+  {
+    "id": "out_of_scope_weather",
+    "category": "越界问题",
+    "question": "明天北京天气怎么样？",
+    "expected_documents": [],
+    "expected_terms": [],
+    "should_refuse": true
+  },
+  {
+    "id": "out_of_scope_other_game",
+    "category": "越界问题",
+    "question": "艾尔登法环的女武神怎么打？",
+    "expected_documents": [],
+    "expected_terms": [],
+    "should_refuse": true
+  }
+]
+

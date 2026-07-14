@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0a08">
+  <title>只狼百科 AI · 作战终端</title>
+  <link rel="stylesheet" href="/static/style.css?v=10">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到问答区域</a>
+
+  <div class="app-shell">
+    <aside class="command-rail" aria-label="模型与服务控制台">
+      <div class="brand-visual">
+        <img src="/static/sekiro-cover.jpg" alt="只狼：影逝二度百科封面">
+        <span class="brand-mark" aria-hidden="true">隻狼</span>
+      </div>
+
+      <div class="brand-copy">
+        <div class="brand-kicker"><i data-lucide="swords"></i><span>SEKIRO RAG SYSTEM</span></div>
+        <h1>只狼百科 <em>AI</em></h1>
+        <p>苇名作战知识终端</p>
+      </div>
+
+      <section class="rail-section route-section" aria-labelledby="route-title">
+        <div class="section-heading">
+          <i data-lucide="route"></i>
+          <h2 id="route-title">模型路由</h2>
+        </div>
+        <div class="mode-selector" role="group" aria-label="选择模型路由">
+          <button type="button" class="mode-button active" data-mode="auto" aria-pressed="true">
+            <i data-lucide="sparkles"></i><span>自动</span>
+          </button>
+          <button type="button" class="mode-button" data-mode="primary" aria-pressed="false">
+            <i data-lucide="cloud"></i><span>GPT</span>
+          </button>
+          <button type="button" class="mode-button" data-mode="local" aria-pressed="false">
+            <i data-lucide="cpu"></i><span>千问</span>
+          </button>
+        </div>
+        <p id="route-description" class="route-description">优先 GPT，异常时转入本地千问</p>
+      </section>
+
+      <section class="rail-section" aria-labelledby="service-title">
+        <div class="section-heading">
+          <i data-lucide="activity"></i>
+          <h2 id="service-title">服务状态</h2>
+        </div>
+        <div class="service-list">
+          <div class="service-row">
+            <div class="service-name"><i data-lucide="server"></i><span>Dify</span></div>
+            <span id="dify-status" class="status-badge checking"><span id="dify-dot" class="status-dot"></span>检测中</span>
+          </div>
+          <div class="service-row">
+            <div class="service-name"><i data-lucide="cpu"></i><span>Ollama</span></div>
+            <span id="ollama-status" class="status-badge checking"><span id="ollama-dot" class="status-dot"></span>检测中</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="rail-section knowledge-section" aria-labelledby="knowledge-title">
+        <div class="section-heading">
+          <i data-lucide="database"></i>
+          <h2 id="knowledge-title">知识规模</h2>
+        </div>
+        <dl class="knowledge-stats">
+          <div><dt>百科词条</dt><dd id="entry-count">530</dd></div>
+          <div><dt>知识文档</dt><dd id="document-count">30</dd></div>
+          <div><dt>用户反馈</dt><dd id="feedback-count">0</dd></div>
+        </dl>
+      </section>
+
+      <footer class="rail-footer">
+        <p>数据来源</p>
+        <a href="https://api.xiaoheihe.cn/wiki/get_homepage_info_for_app/?wiki_id=814380" target="_blank" rel="noreferrer">
+          小黑盒《只狼》百科 <i data-lucide="external-link"></i>
+        </a>
+        <span>课程与个人项目演示</span>
+      </footer>
+    </aside>
+
+    <main id="main-content" class="chat-stage">
+      <header class="workspace-header">
+        <div class="workspace-title">
+          <span class="workspace-icon"><i data-lucide="message-square-text"></i></span>
+          <div>
+            <p>ASHINA COMBAT ARCHIVE</p>
+            <h2>攻略与百科问答</h2>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span id="stream-status" class="stream-status"><span class="status-dot online"></span>待命</span>
+          <button type="button" id="clear-button" class="icon-button" title="清空对话" aria-label="清空对话">
+            <i data-lucide="trash-2"></i>
+          </button>
+        </div>
+      </header>
+
+      <section id="chat-feed" class="chat-feed" aria-label="问答记录" aria-live="polite">
+        <div id="feed-inner" class="feed-inner">
+          <article class="message assistant-message welcome-message">
+            <div class="message-identity">
+              <span class="identity-icon"><i data-lucide="swords"></i></span>
+              <div><strong>只狼百科 AI</strong><span>知识库已就绪</span></div>
+            </div>
+            <div class="message-content">
+              <p>佛雕师已经点亮鬼佛。告诉我你卡在哪位敌人、哪条路线，或正在寻找哪件道具。</p>
+            </div>
+          </article>
+
+          <div class="suggestions" id="suggestions" aria-label="常用问题">
+            <button type="button"><i data-lucide="swords"></i><span>苇名弦一郎第三阶段怎么打？</span></button>
+            <button type="button"><i data-lucide="map"></i><span>给我一份新手开荒路线</span></button>
+            <button type="button"><i data-lucide="scroll-text"></i><span>龙之还乡结局怎么达成？</span></button>
+            <button type="button"><i data-lucide="gem"></i><span>源之琉璃有哪些获取方式？</span></button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="composer-shell">
+        <form id="chat-form" class="composer">
+          <div class="composer-heading">
+            <label for="question-input">向狼询问</label>
+            <span id="input-count">0 / 2000</span>
+          </div>
+          <div class="composer-row">
+            <textarea id="question-input" rows="2" maxlength="2000" placeholder="输入敌人、地图、技能、道具、剧情或玩法问题"></textarea>
+            <button id="send-button" type="submit" class="send-button" title="发送问题" aria-label="发送问题">
+              <i data-lucide="send-horizontal"></i>
+            </button>
+          </div>
+          <div id="composer-route" class="composer-route"><i data-lucide="shield-check"></i><span>自动路由已启用</span></div>
+        </form>
+      </footer>
+    </main>
+
+    <aside class="evidence-rail" aria-label="检索证据与质量信息">
+      <header class="evidence-header">
+        <div>
+          <p>RAG OBSERVATORY</p>
+          <h2>检索证据</h2>
+        </div>
+        <i data-lucide="scan-search"></i>
+      </header>
+
+      <section class="evidence-section live-retrieval" aria-labelledby="retrieval-title">
+        <div class="evidence-title">
+          <h3 id="retrieval-title">本轮检索</h3>
+          <span id="retrieval-state" class="evidence-state idle">等待提问</span>
+        </div>
+        <div class="route-readout">
+          <span id="active-route-icon" class="readout-icon"><i data-lucide="sparkles"></i></span>
+          <div><span>当前执行</span><strong id="active-route">自动路由</strong></div>
+        </div>
+        <dl class="retrieval-metrics">
+          <div><dt>响应耗时</dt><dd id="latest-latency">--</dd></div>
+          <div><dt>引用片段</dt><dd id="latest-source-count">--</dd></div>
+        </dl>
+      </section>
+
+      <section class="evidence-section" aria-labelledby="source-title">
+        <div class="evidence-title">
+          <h3 id="source-title">知识来源</h3>
+          <span id="source-count-label">0 条</span>
+        </div>
+        <div id="evidence-sources" class="evidence-sources empty-state">
+          <i data-lucide="book-open-text"></i>
+          <p>检索结果将在回答时出现</p>
+        </div>
+      </section>
+
+      <section class="evidence-section" aria-labelledby="guard-title">
+        <div class="evidence-title">
+          <h3 id="guard-title">事实校验</h3>
+          <span id="guard-state" class="guard-state">待检查</span>
+        </div>
+        <div id="guard-content" class="guard-content">
+          <i data-lucide="shield-check"></i>
+          <p>尚未发现需要修正的陈述</p>
+        </div>
+      </section>
+
+      <section class="evidence-section evaluation-section" aria-labelledby="evaluation-title">
+        <div class="evidence-title">
+          <h3 id="evaluation-title">评测基线</h3>
+          <span id="evaluation-cases">--</span>
+        </div>
+        <div class="evaluation-row">
+          <div><span>检索命中</span><strong id="retrieval-rate">--</strong></div>
+          <div><span>答案覆盖</span><strong id="answer-coverage">--</strong></div>
+        </div>
+        <p class="evaluation-note">基于最近一次自动化测试结果</p>
+      </section>
+    </aside>
+  </div>
+
+  <script src="/static/lucide.min.js?v=10"></script>
+  <script src="/static/app.js?v=10" defer></script>
+</body>
+</html>

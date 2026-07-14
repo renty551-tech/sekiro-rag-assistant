@@ -1,0 +1,26 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.playwright-cli/
+output/
+logs/
+*.log
+*.crdownload
+
+data/*
+!data/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# Generated or third-party knowledge data
+sekiro_kb/
+xhh_*
+sekiro_dify_result.json
+sekiro_upgrade_state.json
+
+.DS_Store
+Thumbs.db
